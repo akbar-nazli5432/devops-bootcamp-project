@@ -1,0 +1,10 @@
+
+
+# 1) Docker on all servers (controller, web, monitoring)
+- name: Install Docker
+  import_playbook: docker.yml
+
+# 2) Ship app container on web-server
+- name: Deploy the app
+  import_playbook: deploy-app.yml
+
