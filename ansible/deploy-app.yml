@@ -74,11 +74,15 @@
       changed_when: false
       no_log: true
 
+    - name: Pull the Ship image
+      community.docker.docker_image:
+        name: "{{ ecr_image }}"
+        source: pull
+
     - name: Run the Ship container
       community.docker.docker_container:
         name: "{{ app_container_name }}"
         image: "{{ ecr_image }}"
-        pull: true
         state: started
         restart_policy: unless-stopped
         published_ports:
