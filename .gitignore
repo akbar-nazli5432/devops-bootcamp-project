@@ -1,0 +1,47 @@
+# ============================================================
+# .gitignore: files Git must NEVER upload to GitHub
+# Rule of thumb: secrets, generated files, and big caches stay local.
+# ============================================================
+
+# ---------- Terraform ----------
+# .terraform/ = downloaded providers (huge, re-downloaded by "terraform init")
+.terraform/
+# State files describe your real AWS resources and can contain secrets.
+# Our real state lives in the S3 bucket, so these local copies should never exist in git.
+*.tfstate
+*.tfstate.*
+# Saved plans (from "terraform plan -out=...") are temporary
+*.tfplan
+tfplan
+# Variable files often hold passwords or keys
+*.tfvars
+*.tfvars.json
+# NOTE: we DO commit .terraform.lock.hcl. It pins provider versions so
+# everyone (and the assessor) gets the same ones.
+
+# ---------- Keys and secrets ----------
+*.pem
+*.key
+id_rsa
+id_ed25519
+.env
+.env.*
+
+# ---------- Ansible ----------
+# The vault file holds the Grafana password and the Cloudflare tunnel token
+ansible/group_vars/monitoring/vault.yml
+.vault_pass*
+
+# ---------- Cloudflare ----------
+tunnel-token*
+.cloudflared/
+
+# ---------- App build output ----------
+# Re-created by "npm ci" and "npm run build" inside Docker
+node_modules/
+app/dist/
+
+# ---------- OS / editor junk ----------
+.DS_Store
+Thumbs.db
+*.swp
