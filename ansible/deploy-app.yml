@@ -1,0 +1,38 @@
+
+
+- name: Deploy Ship app container to web server
+  hosts: web
+  become: true      # run docker as root on web-server
+
+  vars:
+
+    ecr_registry: 146164799569.dkr.ecr.ap-southeast-1.amazonaws.com\devops-bootcamp\final-project-akbar
+    ecr_image: "{{ ecr_registry }}/devops-bootcamp/final-project-akbar:latest"
+
+  tasks:
+
+    - name: Get ECR login password (on the controller)
+      ansible.builtin.command: aws ecr get-login-password --region ap-southeast-1
+      delegate_to: localhost
+      become: false
+      register: ecr_password
+      changed_when: false   
+      no_log: true          
+
+    - name: Log in to ECR (on web-server)
+      community.docker.docker_login:
+        registry_url: "{{ ecr_registry }}"
+        username: AWS
+        password: "{{ ecr_password.stdout }}"
+      changed_when: false   
+      no_log: true
+
+    - name: Run the Ship container
+      community.docker.docker_container:
+        name: ship-app
+        image: "{{ ecr_image }}"
+        pull: true                      
+        state: started                  
+        restart_policy: unless-stopped  
+        ports:
+          - "80:80"                     
