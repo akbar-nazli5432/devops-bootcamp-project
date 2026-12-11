@@ -1,0 +1,49 @@
+# Nama workflow (muncul di tab Actions)
+name: Deploy Docs ke GitHub Pages
+
+# Bila workflow ini berjalan
+on:
+  push:
+    branches: [main] # setiap kali push ke branch main
+  workflow_dispatch: # boleh run manual dari tab Actions
+
+# Kebenaran yang diperlukan
+permissions:
+  contents: read # baca fail dalam repo
+  pages: write # tulis ke GitHub Pages (wajib untuk rubrik)
+  id-token: write # untuk proses deploy ke Pages
+
+# Pastikan hanya satu deploy berjalan pada satu masa
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Guna server Ubuntu terkini dari GitHub
+    runs-on: ubuntu-latest
+
+    # Sambung ke environment GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 1. Ambil kod dari repo
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # 2. Sediakan tetapan GitHub Pages
+      - name: Sediakan GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # 3. Upload folder docs sebagai website
+      - name: Upload folder docs
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      # 4. Deploy ke GitHub Pages
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

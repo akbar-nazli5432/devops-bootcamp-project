@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Bootcamp — Final Project</title>
+<style>
+  :root { --bg:#0b1020; --card:#141a2e; --ink:#e6e9f2; --muted:#9aa4bf; --line:#25304d; --accent:#22d3ee; --green:#34d399; --amber:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 80% -10%, #1b2747 0%, var(--bg) 55%); color:var(--ink);
+         font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:clamp(28px,5vw,44px); margin:0 0 6px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 32px; }
+  .links a { color:var(--ink); text-decoration:none; background:var(--card); border:1px solid var(--line);
+             padding:10px 14px; border-radius:10px; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  .links a b { color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 22px; margin:0 0 18px; }
+  .card h2 { margin:0 0 12px; font-size:18px; }
+  ul { margin:8px 0 0; padding-left:20px; color:var(--muted); }
+  li { margin:4px 0; }
+  code { background:#0a1024; border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--accent); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .tile { background:#0f1528; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .tile b { display:block; color:var(--ink); }
+  .tile span { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .ok { color:var(--green); border-color:#1f5b45; }
+  .pending { color:var(--amber); border-color:#5c4a16; }
+  figure { margin:0; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:10px; display:block; }
+  figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+  .imgs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DevOps Bootcamp — Final Project</h1>
+  <p class="sub">Terraform + Ansible on AWS, deployed the real way. <span class="badge ok">app live</span> <span class="badge ok">monitoring live</span></p>
+
+  <div class="links">
+    <a href="https://app.akbarnaz-profile.my"><b>App</b> · app.akbarnaz-profile.my</a>
+    <a href="https://monitoring.akbarnaz-profile.my"><b>Monitoring</b> · Grafana</a>
+    <a href="https://github.com/akbar-nazli5432/devops-bootcamp-project"><b>Repo</b> · GitHub</a>
+  </div>
+
+  <div class="card">
+    <h2>Architecture</h2>
+    <ul>
+      <li><b>devops-vpc</b> 10.0.0.0/24 in ap-southeast-1a, split into two /25 subnets.</li>
+      <li><b>Public subnet</b>: web server 10.0.0.5 with an Elastic IP, app container on :80, node_exporter on :9100.</li>
+      <li><b>Private subnet</b>: Ansible controller 10.0.0.135 and monitoring server 10.0.0.136.</li>
+      <li><b>devops-igw</b> + <b>devops-ngw</b>; route tables <code>devops-public-route</code> / <code>devops-private-route</code>.</li>
+      <li>Private servers are reached only through <code>aws ssm start-session</code> — no SSH from the internet.</li>
+      <li>Controller builds and pushes the image to ECR <code>devops-bootcamp/final-project-akbar</code>; web pulls it read-only.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Stack</h2>
+    <div class="grid">
+      <div class="tile"><b>Terraform</b><span>VPC, EC2, IAM, ECR, S3 backend with native locking</span></div>
+      <div class="tile"><b>Ansible</b><span>geerlingguy.docker, ECR build/push, container deploy</span></div>
+      <div class="tile"><b>Docker</b><span>Multi-stage Node build served by nginx</span></div>
+      <div class="tile"><b>Prometheus + Grafana</b><span>node_exporter metrics, provisioned dashboard</span></div>
+      <div class="tile"><b>Cloudflare</b><span>Proxied DNS for the app, Tunnel for Grafana</span></div>
+      <div class="tile"><b>SSM</b><span>Session Manager for private access, no open SSH</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Screenshots</h2>
+    <p class="sub" style="margin:0 0 16px">All proof screenshots below are served from <code>docs/images/</code>.
+      The full list is in <a style="color:var(--accent)" href="images/SCREENSHOTS.md">SCREENSHOTS.md</a>.</p>
+    <div class="imgs">
+      <figure><img src="images/01-s3-bucket.png" alt="S3 bucket with versioning" onerror="this.parentNode.style.display='none'"><figcaption>01 · S3 bucket with versioning</figcaption></figure>
+      <figure><img src="images/02-vpc.png" alt="VPC, subnets, routes" onerror="this.parentNode.style.display='none'"><figcaption>02 · VPC, subnets, route tables</figcaption></figure>
+      <figure><img src="images/03-security-groups.png" alt="Public security group" onerror="this.parentNode.style.display='none'"><figcaption>03 · Security group public (80, 9100, 22)</figcaption></figure>
+      <figure><img src="images/03-security-groups-private.png" alt="Private security group" onerror="this.parentNode.style.display='none'"><figcaption>03b · Security group private (no public ingress)</figcaption></figure>
+      <figure><img src="images/04-ec2.png" alt="Three EC2 servers" onerror="this.parentNode.style.display='none'"><figcaption>04 · Three EC2 servers</figcaption></figure>
+      <figure><img src="images/05-ansible-ping.png" alt="ansible all -m ping" onerror="this.parentNode.style.display='none'"><figcaption>05 · ansible all -m ping</figcaption></figure>
+      <figure><img src="images/06-ansible-docker.png" alt="Docker installed via Ansible" onerror="this.parentNode.style.display='none'"><figcaption>06 · Docker installed via Ansible</figcaption></figure>
+      <figure><img src="images/07-ecr.png" alt="ECR repository" onerror="this.parentNode.style.display='none'"><figcaption>07 · ECR image (tag: latest)</figcaption></figure>
+      <figure><img src="images/08-idempotent.png" alt="Idempotent run" onerror="this.parentNode.style.display='none'"><figcaption>08 · Second run changed=0</figcaption></figure>
+      <figure><img src="images/08-app-running.png" alt="App in browser" onerror="this.parentNode.style.display='none'"><figcaption>09 · App running (Elastic IP)</figcaption></figure>
+      <figure><img src="images/11-grafana-dashboard.png" alt="Grafana dashboard" onerror="this.parentNode.style.display='none'"><figcaption>10 · Grafana dashboard</figcaption></figure>
+      <figure><img src="images/11-cloudflare-tunnels.png" alt="Cloudflare Tunnel" onerror="this.parentNode.style.display='none'"><figcaption>11 · Cloudflare Tunnel healthy</figcaption></figure>
+      <figure><img src="images/13-cloudflare-dns.png" alt="Cloudflare DNS A record" onerror="this.parentNode.style.display='none'"><figcaption>12 · DNS A record to Elastic IP (proxied)</figcaption></figure>
+      <figure><img src="images/14-app-https.png" alt="Cloudflare DNS tunnel CNAME" onerror="this.parentNode.style.display='none'"><figcaption>13 · DNS tunnel CNAME for monitoring (proxied)</figcaption></figure>
+    </div>
+    <p class="sub" style="margin:16px 0 0">Missing proof: <code>docker ps</code>, Prometheus <code>/targets</code> (both UP),
+      and an external port test for the monitoring server.</p>
+  </div>
+
+  <footer>
+    Built for DevOps Bootcamp 2026 · Source on
+    <a style="color:var(--accent)" href="https://github.com/akbar-nazli5432/devops-bootcamp-project">GitHub</a>
+  </footer>
+</div>
+</body>
+</html>
