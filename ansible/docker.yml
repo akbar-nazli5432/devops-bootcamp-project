@@ -1,0 +1,40 @@
+# ============================================================
+# docker.yml: install Docker on every host in the inventory
+# Run from the ansible/ folder:  ansible-playbook docker.yml
+# ============================================================
+---
+- name: Install Docker on web and monitoring servers
+  # "all" = every host in inventory.ini (web-server + monitoring-server).
+  # The controller isn't in the inventory, so it's not touched.
+  hosts: all
+
+  # Installing packages needs root, so become = use sudo
+  become: true
+
+  # Variables the geerlingguy.docker role reads (it has defaults; we override some)
+  vars:
+    # Also install "docker compose" (v2 plugin). We need it for monitoring in step 10.
+    docker_install_compose_plugin: true
+    # Add the ubuntu user to the "docker" group, so it can run docker without sudo
+    docker_users:
+      - ubuntu
+
+  # A role = a ready-made bundle of tasks. This runs ALL of geerlingguy's tasks.
+  roles:
+    - geerlingguy.docker
+
+  # post_tasks run AFTER the role finishes
+  post_tasks:
+    # The community.docker modules (step 8 and 10) are written in Python and need
+    # the Docker SDK for Python on the TARGET server to talk to Docker.
+    - name: Install Docker SDK for Python
+      ansible.builtin.apt:
+        name: python3-docker
+        state: present        # "present" = install if missing, do nothing if already there
+
+    # Make sure Docker runs now AND after every reboot
+    - name: Ensure Docker service is running and enabled
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
