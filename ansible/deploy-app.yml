@@ -6,7 +6,7 @@
 
   vars:
 
-    ecr_registry: 146164799569.dkr.ecr.ap-southeast-1.amazonaws.com\devops-bootcamp\final-project-akbar
+    ecr_registry: "146164799569.dkr.ecr.ap-southeast-1.amazonaws.com"
     ecr_image: "{{ ecr_registry }}/devops-bootcamp/final-project-akbar:latest"
 
   tasks:
