@@ -3,7 +3,7 @@
 # Run from the ansible/ folder:  ansible-playbook docker.yml
 # ============================================================
 ---
-- name: Install Docker on web and monitoring servers
+- name: Install Docker on all servers
   # "all" = every host in inventory.ini (web-server + monitoring-server).
   # The controller isn't in the inventory, so it's not touched.
   hosts: all
