@@ -1,38 +1,85 @@
-
-
-- name: Deploy Ship app container to web server
-  hosts: web
-  become: true      # run docker as root on web-server
-
+---
+- name: Build and push the Ship image to ECR
+  hosts: controller
+  become: true
   vars:
-
-    ecr_registry: "146164799569.dkr.ecr.ap-southeast-1.amazonaws.com"
-    ecr_image: "{{ ecr_registry }}/devops-bootcamp/final-project-akbar:latest"
-
+    aws_region: ap-southeast-1
+    ecr_repository: devops-bootcamp/final-project-akbar
+    app_version: v1
+    app_dir: "{{ playbook_dir }}/../app"
   tasks:
+    - name: Look up the AWS account ID
+      ansible.builtin.command:
+        cmd: /snap/bin/aws sts get-caller-identity --query Account --output text
+      register: aws_account
+      changed_when: false
 
-    - name: Get ECR login password (on the controller)
-      ansible.builtin.command: aws ecr get-login-password --region ap-southeast-1
+    - name: Set the ECR image addresses
+      ansible.builtin.set_fact:
+        ecr_registry: "{{ aws_account.stdout }}.dkr.ecr.{{ aws_region }}.amazonaws.com"
+        ecr_image: "{{ aws_account.stdout }}.dkr.ecr.{{ aws_region }}.amazonaws.com/{{ ecr_repository }}:{{ app_version }}"
+
+    - name: Check whether this image tag already exists
+      ansible.builtin.command:
+        cmd: >
+          /snap/bin/aws ecr describe-images --region {{ aws_region }}
+          --repository-name {{ ecr_repository }}
+          --image-ids imageTag={{ app_version }}
+      register: ecr_tag
+      changed_when: false
+      failed_when: false
+
+    - name: Log Docker in to ECR
+      ansible.builtin.shell:
+        cmd: >
+          /snap/bin/aws ecr get-login-password --region {{ aws_region }}
+          | docker login --username AWS --password-stdin {{ ecr_registry }}
+      when: ecr_tag.rc != 0
+      changed_when: false
+      no_log: true
+
+    - name: Build the image
+      ansible.builtin.command:
+        cmd: docker build -t {{ ecr_image }} {{ app_dir }}
+      when: ecr_tag.rc != 0
+
+    - name: Push the image
+      ansible.builtin.command:
+        cmd: docker push {{ ecr_image }}
+      when: ecr_tag.rc != 0
+
+- name: Deploy the Ship container on the web server
+  hosts: web
+  become: true
+  vars:
+    aws_region: ap-southeast-1
+    app_container_name: ship-app
+    ecr_registry: "{{ hostvars['ansible-controller'].ecr_registry }}"
+    ecr_image: "{{ hostvars['ansible-controller'].ecr_image }}"
+  tasks:
+    - name: Get an ECR login password on the controller
+      ansible.builtin.command:
+        cmd: /snap/bin/aws ecr get-login-password --region {{ aws_region }}
       delegate_to: localhost
       become: false
       register: ecr_password
-      changed_when: false   
-      no_log: true          
+      changed_when: false
+      no_log: true
 
-    - name: Log in to ECR (on web-server)
+    - name: Log Docker in to ECR
       community.docker.docker_login:
         registry_url: "{{ ecr_registry }}"
         username: AWS
         password: "{{ ecr_password.stdout }}"
-      changed_when: false   
+      changed_when: false
       no_log: true
 
     - name: Run the Ship container
       community.docker.docker_container:
-        name: ship-app
+        name: "{{ app_container_name }}"
         image: "{{ ecr_image }}"
-        pull: true                      
-        state: started                  
-        restart_policy: unless-stopped  
-        ports:
-          - "80:80"                     
+        pull: true
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "80:80"
