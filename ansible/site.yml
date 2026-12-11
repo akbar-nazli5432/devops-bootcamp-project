@@ -8,3 +8,6 @@
 - name: Deploy the app
   import_playbook: deploy-app.yml
 
+# 3) Monitoring stack on monitoring-server
+- name: Monitoring
+  import_playbook: monitoring.yml

@@ -1,0 +1,59 @@
+
+- name: Run node_exporter on the web server
+  hosts: web
+  become: true
+  tasks:
+    - name: Run node-exporter container
+      community.docker.docker_container:
+        name: node-exporter
+        image: prom/node-exporter:v1.8.2
+        state: started
+        restart_policy: unless-stopped
+        network_mode: host        # listen directly on the server's port 9100
+        pid_mode: host            # see the HOST's processes, not just the container's
+        volumes:
+          - "/:/host:ro,rslave"   # read-only view of the host filesystem (for disk metrics)
+        command: "--path.rootfs=/host"
+
+- name: Deploy the monitoring stack
+  hosts: monitoring
+  become: true
+  vars:
+    stack_dir: /opt/monitoring
+  tasks:
+    - name: Create the stack folder
+      ansible.builtin.file:
+        path: "{{ stack_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy config files
+      ansible.builtin.copy:
+        src: "monitoring/{{ item }}"        # looks in ansible/files/monitoring/
+        dest: "{{ stack_dir }}/{{ item }}"
+        mode: "0644"
+      loop:                                 # same task, once per file
+        - docker-compose.yml
+        - prometheus.yml
+        - grafana-datasource.yml
+      notify: Restart monitoring stack      # only if a file actually changed
+
+    - name: Write .env with secrets
+      ansible.builtin.template:
+        src: monitoring.env.j2              # looks in ansible/templates/
+        dest: "{{ stack_dir }}/.env"
+        mode: "0600"                        # only root can read it
+      no_log: true
+
+    - name: Start the stack (docker compose up -d)
+      community.docker.docker_compose_v2:
+        project_src: "{{ stack_dir }}"
+        state: present
+
+  # Handlers run ONCE at the end, and only if a task "notified" them.
+  # Why: Prometheus reads prometheus.yml only at startup, so a config change needs a restart.
+  handlers:
+    - name: Restart monitoring stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ stack_dir }}"
+        state: restarted

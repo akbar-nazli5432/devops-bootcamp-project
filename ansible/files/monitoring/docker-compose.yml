@@ -1,0 +1,39 @@
+# The monitoring stack: 3 containers on one private compose network.
+# ${VARS} come from the .env file in the same folder (written by Ansible).
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1          # pinned version = same result every run
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro   # our config, read-only
+      - prometheus-data:/prometheus                          # keep metrics across restarts
+    ports:
+      - "127.0.0.1:9090:9090"               # only reachable from the server itself
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}  # from .env, never in git
+      GF_USERS_ALLOW_SIGN_UP: "false"                        # nobody can self-register
+    volumes:
+      - ./grafana-datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - grafana-data:/var/lib/grafana       # keep users and dashboards across restarts
+    ports:
+      - "127.0.0.1:3000:3000"               # 127.0.0.1 = NOT exposed; public access only via tunnel
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:2024.11.1
+    command: tunnel --no-autoupdate run     # token is read from TUNNEL_TOKEN below
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      - grafana
+    restart: unless-stopped
+
+# Named volumes: Docker stores this data safely outside the containers
+volumes:
+  prometheus-data:
+  grafana-data:

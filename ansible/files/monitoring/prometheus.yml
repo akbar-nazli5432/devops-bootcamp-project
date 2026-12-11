@@ -1,0 +1,16 @@
+
+global:
+  scrape_interval: 15s          # collect metrics every 15 seconds
+
+scrape_configs:
+  # Prometheus monitors itself (proves Prometheus is up)
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+
+  - job_name: web-node
+    static_configs:
+      - targets: ["10.0.0.5:9100"]
+        labels:
+          instance: web-server  
