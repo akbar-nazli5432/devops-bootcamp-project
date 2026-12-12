@@ -64,6 +64,7 @@ Aliran kerja:
 ### 1. Prasyarat
 
 - AWS CLI sudah login (`aws sts get-caller-identity`).
+- Session Manager plugin untuk `aws ssm start-session`.
 - Terraform >= 1.10.
 - Bucket S3 `devops-bootcamp-terraform-akbar` sudah wujud.
 - Repo ini sudah di-push ke GitHub.
