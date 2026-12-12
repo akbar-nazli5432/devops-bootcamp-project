@@ -152,7 +152,7 @@ Semua bukti ada dalam folder `docs/images/`:
 | `03-security-groups-private.png` | Security group private |
 | `04-ec2.png` | Tiga server + IP + IAM profile |
 | `05-ansible-ping.png` | `ansible all -m ping` |
-| `06-ansible-docker.png` | Docker install melalui Ansible |
+| `06-ansible-docker.png` | `docker ps` (ship-app + node-exporter) |
 | `07-ecr.png` | Image dalam ECR |
 | `08-idempotent.png` | Run kedua `changed=0` |
 | `08-app-running.png` | App berjalan |

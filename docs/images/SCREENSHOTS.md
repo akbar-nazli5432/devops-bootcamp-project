@@ -11,7 +11,7 @@ Semua gambar di bawah disimpan dalam folder `docs/images/` dan digunakan oleh `d
 | `03-security-groups-private.png` | Security group private | Ada |
 | `04-ec2.png` | Tiga server EC2, IP dan IAM profile | Ada |
 | `05-ansible-ping.png` | `ansible all -m ping` | Ada |
-| `06-ansible-docker.png` | Docker dipasang melalui Ansible | Ada |
+| `06-ansible-docker.png` | `docker ps` (ship-app + node-exporter) | Ada |
 | `07-ecr.png` | Image dalam ECR | Ada |
 | `08-idempotent.png` | Run kedua `changed=0` | Ada |
 | `08-app-running.png` | App berjalan di browser | Ada |

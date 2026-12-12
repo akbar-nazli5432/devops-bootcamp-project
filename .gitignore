@@ -45,3 +45,4 @@ app/dist/
 .DS_Store
 Thumbs.db
 *.swp
+*:Zone.Identifier
