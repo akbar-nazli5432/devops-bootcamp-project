@@ -17,15 +17,16 @@ Semua gambar di bawah disimpan dalam folder `docs/images/` dan digunakan oleh `d
 | `08-app-running.png` | App berjalan di browser | Ada |
 | `11-grafana-dashboard.png` | Dashboard Grafana | Ada |
 | `11-cloudflare-tunnels.png` | Cloudflare Tunnel healthy | Ada |
+| `12-prometheus-targets.png` | Prometheus: kedua-dua target UP (`up` = 1) | Ada |
 | `13-cloudflare-dns.png` | DNS A record ke Elastic IP | Ada |
-| `14-app-https.png` | DNS tunnel CNAME untuk monitoring | Ada |
+| `14-app-https.png` | App melalui HTTPS | Ada |
+| `15-monitoring-not-public.png` | Port 3000/9090 tidak boleh diakses dari IP awam; Grafana hanya melalui tunnel | Belum ada |
 
 ## Gambar yang belum ada
 
 Ambil screenshot ini dan simpan dengan nama di atas:
 
 - `06-docker-ps.png` — output `docker ps` di web server.
-- `10-prometheus-targets.png` — halaman `/targets` Prometheus, kedua-dua target UP.
-- `12-not-public.png` — `curl` atau ujian port yang gagal ke server monitoring.
+- `15-monitoring-not-public.png` — `curl` atau ujian port yang gagal ke server monitoring.
 
 Selepas tambah gambar, kemas kini `docs/index.html` supaya nama fail sepadan.

@@ -4,6 +4,7 @@
 
 - App: **https://app.akbarnaz-profile.my**
 - Monitoring (Grafana): **https://monitoring.akbarnaz-profile.my**
+- Dokumentasi: **https://docs.akbarnaz-profile.my**
 - Repo: **https://github.com/akbar-nazli5432/devops-bootcamp-project**
 - Sumber app Ship: **https://github.com/Infratify/ship**
 
@@ -156,10 +157,12 @@ Semua bukti ada dalam folder `docs/images/`:
 | `08-app-running.png` | App berjalan |
 | `11-grafana-dashboard.png` | Dashboard Grafana |
 | `11-cloudflare-tunnels.png` | Tunnel healthy |
+| `12-prometheus-targets.png` | Prometheus: kedua-dua target UP (`up` = 1) |
 | `13-cloudflare-dns.png` | DNS A record ke Elastic IP |
-| `14-app-https.png` | DNS Tunnel untuk monitoring |
+| `14-app-https.png` | App melalui HTTPS |
+| `15-monitoring-not-public.png` | Port 3000/9090 tidak boleh diakses dari IP awam; Grafana hanya melalui tunnel |
 
-Dokumentasi bergambar: buka `docs/index.html` dalam browser.
+Dokumentasi bergambar: **https://docs.akbarnaz-profile.my**
 
 ## Troubleshooting
 
