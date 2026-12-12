@@ -18,7 +18,7 @@ Semua gambar di bawah disimpan dalam folder `docs/images/` dan digunakan oleh `d
 | `11-grafana-dashboard.png` | Dashboard Grafana | Ada |
 | `11-cloudflare-tunnels.png` | Cloudflare Tunnel healthy | Ada |
 | `12-prometheus-targets.png` | Prometheus: kedua-dua target UP (`up` = 1) | Ada |
-| `13-cloudflare-dns.png` | DNS A record ke Elastic IP | Ada |
+| `13-cloudflare-dns.png` | Rekod DNS: app (A, proxied), monitoring (tunnel), docs (CNAME ke GitHub Pages) | Ada |
 | `14-app-https.png` | App melalui HTTPS | Ada |
 | `15-monitoring-not-public.png` | Port 3000/9090 tidak boleh diakses dari IP awam; Grafana hanya melalui tunnel | Belum ada |
 

@@ -159,7 +159,7 @@ Semua bukti ada dalam folder `docs/images/`:
 | `11-grafana-dashboard.png` | Dashboard Grafana |
 | `11-cloudflare-tunnels.png` | Tunnel healthy |
 | `12-prometheus-targets.png` | Prometheus: kedua-dua target UP (`up` = 1) |
-| `13-cloudflare-dns.png` | DNS A record ke Elastic IP |
+| `13-cloudflare-dns.png` | Rekod DNS: app (A, proxied), monitoring (tunnel), docs (CNAME ke GitHub Pages) |
 | `14-app-https.png` | App melalui HTTPS |
 | `15-monitoring-not-public.png` | Port 3000/9090 tidak boleh diakses dari IP awam; Grafana hanya melalui tunnel |
 
