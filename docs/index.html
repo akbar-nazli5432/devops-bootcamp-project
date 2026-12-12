@@ -107,24 +107,24 @@
     <p class="sub" style="margin:0 0 16px">All proof screenshots below are served from <code>docs/images/</code>.
       The full list is in <a style="color:var(--accent)" href="images/SCREENSHOTS.md">SCREENSHOTS.md</a>.</p>
     <div class="imgs">
-      <figure><img src="images/01-s3-bucket.png" alt="S3 bucket with versioning" onerror="this.parentNode.style.display='none'"><figcaption>01 · S3 bucket with versioning</figcaption></figure>
-      <figure><img src="images/02-vpc.png" alt="VPC, subnets, routes" onerror="this.parentNode.style.display='none'"><figcaption>02 · VPC, subnets, route tables</figcaption></figure>
-      <figure><img src="images/03-security-groups.png" alt="Public security group" onerror="this.parentNode.style.display='none'"><figcaption>03 · Security group public (80, 9100, 22)</figcaption></figure>
-      <figure><img src="images/03-security-groups-private.png" alt="Private security group" onerror="this.parentNode.style.display='none'"><figcaption>03b · Security group private (no public ingress)</figcaption></figure>
-      <figure><img src="images/04-ec2.png" alt="Three EC2 servers" onerror="this.parentNode.style.display='none'"><figcaption>04 · Three EC2 servers</figcaption></figure>
-      <figure><img src="images/05-ansible-ping.png" alt="ansible all -m ping" onerror="this.parentNode.style.display='none'"><figcaption>05 · ansible all -m ping</figcaption></figure>
-      <figure><img src="images/06-ansible-docker.png" alt="docker ps on the web server" onerror="this.parentNode.style.display='none'"><figcaption>06 · docker ps on the web server</figcaption></figure>
-      <figure><img src="images/07-ecr.png" alt="ECR repository" onerror="this.parentNode.style.display='none'"><figcaption>07 · ECR image (tag: v1)</figcaption></figure>
-      <figure><img src="images/08-idempotent.png" alt="Idempotent run" onerror="this.parentNode.style.display='none'"><figcaption>08 · Second run changed=0</figcaption></figure>
-      <img src="images/08-docker-ps.png" alt="docker ps pada web server">
-      <figure><img src="images/08-app-running.png" alt="App in browser" onerror="this.parentNode.style.display='none'"><figcaption>09 · App running (Elastic IP)</figcaption></figure>
-      <figure><img src="images/11-grafana-dashboard.png" alt="Grafana dashboard" onerror="this.parentNode.style.display='none'"><figcaption>10 · Grafana dashboard</figcaption></figure>
-      <figure><img src="images/11-cloudflare-tunnels.png" alt="Cloudflare Tunnel" onerror="this.parentNode.style.display='none'"><figcaption>11 · Cloudflare Tunnel healthy</figcaption></figure>
-      <figure><img src="images/12-prometheus-targets.png" alt="Prometheus targets UP" onerror="this.parentNode.style.display='none'"><figcaption>12 · Prometheus targets UP (both up = 1)</figcaption></figure>
-      <figure><img src="images/13-cloudflare-dns.png" alt="Cloudflare DNS A record for app" onerror="this.parentNode.style.display='none'"><figcaption>13 · DNS app: A record ke Elastic IP (proxied)</figcaption></figure>
-      <figure><img src="images/14-app-https.png" alt="Cloudflare tunnel CNAME for monitoring" onerror="this.parentNode.style.display='none'"><figcaption>14 · DNS tunnel CNAME untuk monitoring (proxied)</figcaption></figure>
-      <figure><img src="images/15-monitoring-not-public.png" alt="Monitoring not public" onerror="this.parentNode.style.display='none'"><figcaption>15 · Monitoring not public (3000/9090 blocked)</figcaption></figure>
-    </div>
+    <figure><img src="images/01-s3-bucket.png" alt="S3 bucket with versioning" onerror="this.parentNode.style.display='none'"><figcaption>01 · S3 state bucket (versioning enabled)</figcaption></figure>
+<figure><img src="images/02-vpc.png" alt="VPC, subnets, routes" onerror="this.parentNode.style.display='none'"><figcaption>02 · VPC, subnets, route tables, IGW, NAT</figcaption></figure>
+<figure><img src="images/03-security-groups.png" alt="Public security group" onerror="this.parentNode.style.display='none'"><figcaption>03 · Security group public (80, 9100 from 10.0.0.136/32, 22 from VPC)</figcaption></figure>
+<figure><img src="images/03-security-groups-private.png" alt="Private security group" onerror="this.parentNode.style.display='none'"><figcaption>03b · Security group private (no public ingress)</figcaption></figure>
+<figure><img src="images/04-ec2.png" alt="Three EC2 servers" onerror="this.parentNode.style.display='none'"><figcaption>04 · Three EC2 servers: names, fixed private IPs, IAM profiles</figcaption></figure>
+<figure><img src="images/05-ansible-ping.png" alt="ansible all -m ping" onerror="this.parentNode.style.display='none'"><figcaption>05 · ansible all -m ping (from the controller)</figcaption></figure>
+<figure><img src="images/06-ansible-docker.png" alt="Docker installed via Ansible" onerror="this.parentNode.style.display='none'"><figcaption>06 · Docker installed via Ansible (geerlingguy.docker)</figcaption></figure>
+<figure><img src="images/07-ecr.png" alt="ECR repository" onerror="this.parentNode.style.display='none'"><figcaption>07 · ECR image (tag v1)</figcaption></figure>
+<figure><img src="images/08-docker-ps.png" alt="docker ps on the web server" onerror="this.parentNode.style.display='none'"><figcaption>08 · docker ps: ship-app (ECR :v1, healthy, port 80) + node-exporter</figcaption></figure>
+<figure><img src="images/08-app-running.png" alt="App in browser" onerror="this.parentNode.style.display='none'"><figcaption>08b · App running on the Elastic IP</figcaption></figure>
+<figure><img src="images/08-idempotent.png" alt="Idempotent run" onerror="this.parentNode.style.display='none'"><figcaption>09 · Second run of site.yml: changed=0 on all hosts</figcaption></figure>
+<figure><img src="images/11-grafana-dashboard.png" alt="Grafana dashboard" onerror="this.parentNode.style.display='none'"><figcaption>10 · Grafana dashboard: web server CPU, memory, disk</figcaption></figure>
+<figure><img src="images/11-cloudflare-tunnels.png" alt="Cloudflare Tunnel" onerror="this.parentNode.style.display='none'"><figcaption>11 · Cloudflare Tunnel healthy</figcaption></figure>
+<figure><img src="images/12-prometheus-targets.png" alt="Prometheus targets UP" onerror="this.parentNode.style.display='none'"><figcaption>12 · Prometheus targets UP (both up = 1)</figcaption></figure>
+<figure><img src="images/13-cloudflare-dns.png" alt="Cloudflare DNS A record for app" onerror="this.parentNode.style.display='none'"><figcaption>13 · DNS: app A record to Elastic IP (proxied)</figcaption></figure>
+<figure><img src="images/13b-cloudflare-dns-monitoring.png" alt="Cloudflare tunnel CNAME for monitoring" onerror="this.parentNode.style.display='none'"><figcaption>13b · DNS: monitoring CNAME to Cloudflare Tunnel (proxied)</figcaption></figure>
+<figure><img src="images/14-app-https.png" alt="App over HTTPS" onerror="this.parentNode.style.display='none'"><figcaption>14 · App over HTTPS (https://app.akbarnaz-profile.my)</figcaption></figure>
+<figure><img src="images/15-monitoring-not-public.png" alt="Monitoring not public" onerror="this.parentNode.style.display='none'"><figcaption>15 · Monitoring not public: 3000/9090 time out on the public IP, Grafana only via tunnel</figcaption></figure></div>
     <p class="sub" style="margin:16px 0 0">Missing proof: <code>docker ps</code> on the web server.</p>
   </div>
 
